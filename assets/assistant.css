@@ -1,0 +1,104 @@
+/* Pandora AI assistant panel, matched to the app (pandora-tax-app): Chat and Avatar modes, a chat history drawer
+   beside the avatar, suggested replies, typing, and an input with + / mic / send and a soft blue glow. */
+.panel.pa{width:min(400px,calc(100vw - 32px));height:min(640px,calc(100vh - 48px));display:flex;flex-direction:row;padding:0;border:1px solid var(--n100);border-radius:20px;background:#fff;box-shadow:0 24px 64px -16px rgba(17,19,24,.28),0 0 0 1px rgba(17,19,24,.04);transition:opacity .3s var(--e-std),transform .35s var(--e-std),width .45s var(--e-appear),background .35s}
+.pa[data-mode=avatar]{background:#111318;border-color:#111318}
+.pa[data-mode=avatar][data-hist]{width:min(820px,calc(100vw - 32px));background:#fff}
+.pa .pa-main{position:relative;flex:1 0 auto;width:min(398px,calc(100vw - 34px));display:flex;flex-direction:column;min-height:0}
+.pa[data-mode=avatar] .pa-main{background:#111318;color:#fff}
+/* header */
+.pa .pa-h{display:flex;align-items:center;gap:10px;padding:16px 16px 12px 20px}
+.pa .pa-h b{font-weight:500;font-size:16px}
+.pa .pa-pv{font-size:14px;color:var(--n500);background:var(--n50);padding:2px 9px;border-radius:999px}
+.pa[data-mode=avatar] .pa-pv{display:none}
+.pa .pa-seg{margin-left:auto;display:inline-flex;padding:4px;border-radius:14px;background:rgba(33,33,33,.06)}
+.pa[data-mode=avatar] .pa-seg{background:rgba(255,255,255,.1)}
+.pa .pa-seg button{height:34px;padding:0 14px;border:0;border-radius:10px;background:none;font:500 15px var(--sans);color:var(--n500);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.pa .pa-seg button[aria-selected=true]{background:#fff;color:var(--n950);box-shadow:0 1px 2px rgba(17,19,24,.08)}
+.pa[data-mode=avatar] .pa-seg button{color:rgba(255,255,255,.6)}
+.pa[data-mode=avatar] .pa-seg button[aria-selected=true]{color:var(--n950)}
+.pa .pa-x{width:34px;height:34px;border:0;border-radius:10px;background:none;display:grid;place-items:center;color:var(--n700,#3a3f48);cursor:pointer}
+.pa .pa-x:hover{background:rgba(33,33,33,.06)}
+.pa[data-mode=avatar] .pa-main>.pa-h .pa-x{color:#fff}.pa[data-mode=avatar] .pa-main>.pa-h .pa-x:hover{background:rgba(255,255,255,.1)}
+.pa svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* chat view */
+.pa .pa-chat{flex:1;display:flex;flex-direction:column;min-height:0}
+.pa[data-mode=avatar] .pa-main>.pa-chat{display:none}
+.pa .pa-log{flex:1;overflow:auto;padding:12px 20px 8px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.pa .pm{display:flex;gap:10px;align-items:flex-end;max-width:100%;animation:paIn .35s var(--e-appear) both}
+.pa .pm .av{flex:none;width:28px;height:28px;display:grid;place-items:center;color:var(--b600)}
+.pa .pm .bb{background:var(--n50);border-radius:14px;padding:11px 15px;font-size:15px;line-height:1.45;color:var(--n950)}
+.pa .pm.me{justify-content:flex-end}.pa .pm.me .bb{background:var(--n50);max-width:84%}
+.pa .pm.ai .bb{max-width:calc(100% - 38px)}
+.pa .pm .bb b{font-weight:600}
+.pa .pm.typing .bb{display:flex;gap:4px;padding:14px 15px}
+.pa .pm.typing i{width:6px;height:6px;border-radius:50%;background:var(--n400,#9aa1ad);animation:paDot 1s infinite}
+.pa .pm.typing i:nth-child(2){animation-delay:.15s}.pa .pm.typing i:nth-child(3){animation-delay:.3s}
+.pa .pa-sugg{display:flex;flex-wrap:wrap;gap:8px;padding-left:38px;animation:paIn .35s .1s var(--e-appear) both}
+.pa .pa-sugg button{height:40px;padding:0 16px;border:0;border-radius:12px;background:rgba(33,33,33,.06);font:500 15px var(--sans);color:var(--n950);cursor:pointer;transition:background .15s,transform .1s}
+.pa .pa-sugg button:hover{background:rgba(33,33,33,.1)}.pa .pa-sugg button:active{transform:scale(.97)}
+.pa .pa-sugg button.p{background:var(--b600);color:#fff}.pa .pa-sugg button.p:hover{background:var(--b700)}
+/* input */
+.pa .pa-in{margin:8px 16px 16px;border:1px solid var(--n100);border-radius:18px;padding:14px 12px 12px 16px;display:grid;gap:12px;position:relative;overflow:hidden;background:#fff;transition:border-color .2s,box-shadow .2s}
+.pa .pa-in:focus-within{border-color:#c9d3ff;box-shadow:0 0 0 3px rgba(0,51,230,.08)}
+.pa .pa-in::before{content:"";position:absolute;left:12%;right:12%;bottom:-38px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(64,140,255,.45),rgba(150,190,255,.18),transparent);filter:blur(6px);pointer-events:none;animation:paGlow 4s ease-in-out infinite}
+.pa .pa-in textarea{border:0;outline:0;resize:none;font:400 16px/1.4 var(--sans);color:var(--n950);background:none;padding:0;height:24px;max-height:96px}
+.pa .pa-in textarea::placeholder{color:var(--n500)}
+.pa .pa-in .row{display:flex;align-items:center;gap:8px;position:relative}
+.pa .pa-in .row .sp{flex:1}
+.pa .pa-in .ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--n100);background:#fff;display:grid;place-items:center;color:var(--n700,#3a3f48);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.pa .pa-in .ib:hover{background:var(--n50)}
+.pa .pa-in .ib.send{color:var(--n400,#9aa1ad)}
+.pa .pa-in.has .ib.send{background:var(--b600);border-color:var(--b600);color:#fff}
+.pa .pa-in .ib.mic[aria-pressed=true]{background:var(--b600);border-color:var(--b600);color:#fff}
+/* avatar view */
+.pa .pa-av{display:none;flex:1;position:relative;min-height:0;overflow:hidden}
+.pa[data-mode=avatar] .pa-av{display:block}
+.pa .pa-vid{position:absolute;inset:0;background:#111318 url(pandora-advisor-poster.jpg) center 30%/cover no-repeat;filter:blur(14px) saturate(.9);transform:scale(1.08);transition:filter 1s var(--e-appear),transform 1.2s var(--e-appear)}
+.pa .pa-av.live .pa-vid{filter:none;transform:scale(1);animation:paBreath 6s ease-in-out 1.2s infinite}
+.pa .pa-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:0;transition:opacity .6s var(--e-appear)}
+.pa .pa-av.live .pa-vid video{opacity:1}
+.pa .pa-vid::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(17,19,24,.85))}
+.pa .pa-st{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(17,19,24,.55);backdrop-filter:blur(8px);color:#fff;font-size:14px;white-space:nowrap}
+.pa .pa-st i{width:8px;height:8px;border-radius:50%;background:#f5b941}
+.pa .pa-av.live .pa-st i{background:#1f9d55;box-shadow:0 0 0 0 rgba(31,157,85,.6);animation:paPing 1.8s infinite}
+.pa .pa-cap{position:absolute;left:20px;right:20px;bottom:98px;color:#fff;font-size:15px;line-height:1.45;text-align:center;text-wrap:balance;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.pa .pa-cap.on{opacity:1;transform:none}
+.pa .pa-ctl{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:14px}
+.pa .pa-ctl button{width:56px;height:56px;border-radius:14px;border:2px solid transparent;display:grid;place-items:center;cursor:pointer;background:#2c2f36;color:#fff;transition:background .15s,transform .1s,border-color .15s}
+.pa .pa-ctl button:hover{background:#383c44}.pa .pa-ctl button:active{transform:scale(.96)}
+.pa .pa-ctl button svg.i{width:22px;height:22px}
+.pa .pa-ctl .end{background:#d92d3a}.pa .pa-ctl .end:hover{background:#c22432}
+.pa .pa-ctl .hist[aria-pressed=true]{background:#fff;color:var(--n950);border-color:var(--b600)}
+.pa .pa-ctl .mute[aria-pressed=true]{background:#fff;color:var(--n950)}
+/* chat history drawer, docked to the left of the avatar */
+.pa .pa-hist{display:none;width:0;flex:none;flex-direction:column;background:#fff;border-right:1px solid var(--n100);min-height:0;overflow:hidden}
+.pa[data-mode=avatar][data-hist] .pa-hist{display:flex;width:min(420px,calc(100vw - 420px));animation:paSlide .45s var(--e-appear) both}
+.pa .pa-hist .pa-h{border-bottom:1px solid var(--n100);padding:16px 16px 14px 24px}
+.pa .pa-hist .pa-h b{font-size:16px}
+.pa .pa-hist .pa-x{margin-left:auto}
+.pa .pa-hist .pa-log{padding:18px 24px 8px}
+.pa .pa-hist .pm.ai .bb{background:none;padding:0 0 0 0;font-size:16px}
+/* a little smaller */
+.panel.pa{width:min(360px,calc(100vw - 32px));height:min(560px,calc(100vh - 48px))}
+.pa[data-mode=avatar][data-hist]{width:min(720px,calc(100vw - 32px))}
+.pa .pa-main{width:min(358px,calc(100vw - 34px))}
+.pa[data-mode=avatar][data-hist] .pa-hist{width:min(360px,calc(100vw - 380px))}
+.pa .pa-h{padding:14px 14px 10px 18px}.pa .pa-h b{font-size:15px}
+.pa .pa-seg button{height:30px;padding:0 12px;font-size:14px}
+.pa .pa-x{width:30px;height:30px}
+.pa .pa-log{padding:10px 18px 6px;gap:12px}
+.pa .pm .bb{font-size:14px;padding:10px 13px}
+.pa .pa-sugg button{height:36px;padding:0 14px;font-size:14px}
+.pa .pa-in{margin:6px 14px 14px;padding:12px 10px 10px 14px;gap:10px}
+.pa .pa-in textarea{font-size:15px}
+.pa .pa-in .ib{width:34px;height:34px}
+.pa .pa-ctl button{width:50px;height:50px}.pa .pa-cap{bottom:88px;font-size:14px}
+.pa .pa-hist .pa-h{padding:14px 14px 12px 20px}.pa .pa-hist .pa-log{padding:16px 20px 6px}.pa .pa-hist .pm.ai .bb{font-size:15px}
+@keyframes paIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes paDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes paGlow{0%,100%{opacity:.75;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.12)}}
+@keyframes paBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+@keyframes paPing{0%{box-shadow:0 0 0 0 rgba(31,157,85,.55)}80%,100%{box-shadow:0 0 0 8px rgba(31,157,85,0)}}
+@keyframes paSlide{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@media (max-width:899px){.pa[data-mode=avatar][data-hist]{width:calc(100vw - 32px)}.pa[data-mode=avatar][data-hist] .pa-main{display:none}.pa[data-mode=avatar][data-hist] .pa-hist{width:100%}.pa .pa-main{width:100%}}
+@media (prefers-reduced-motion:reduce){.pa *{animation:none!important}.pa .pa-vid{transition:none}}

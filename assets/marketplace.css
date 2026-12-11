@@ -1,0 +1,462 @@
+/* Marketplace page (WordPress: enqueue on the Marketplace page only). Prefix: mk-
+   Home standard: ruled cells and hairlines, hatch strips, flat surfaces. No rounded cards, no hard shadows.
+   Colours and radii come from the design system tokens (see site.css :root). */
+.av{width:32px;height:32px;border-radius:50%;background:var(--b100);color:var(--b700);display:grid;place-items:center;font:600 14px var(--sans);flex:none}
+.stack{display:flex}.stack .av{width:28px;height:28px;margin-left:-6px;border:2px solid var(--white)}.stack .av:first-child{margin-left:0}
+.pill-g.b{background:var(--b50);color:var(--b700)}
+
+/* hero: the app window, ruled rows */
+.mk-app .app-top{gap:12px}
+.mk-rows{display:grid}
+.mk-row{display:grid;grid-template-columns:minmax(200px,1.1fr) 2fr auto;gap:16px;align-items:center;padding:14px 20px;border-bottom:var(--line)}
+.mk-row:last-child{border-bottom:0}
+.mk-rn{display:grid;gap:2px}.mk-rn b{font-weight:500;color:var(--n950);font-size:15px}.mk-rn small{color:var(--n500);font-size:14px}
+.mk-rd{color:var(--n600);font-size:14px}
+@media (max-width:899px){.mk-row{grid-template-columns:1fr auto}.mk-rd{display:none}}
+
+/* shared: numbered mono label */
+.mk-n{font-family:var(--mono);font-size:14px;letter-spacing:.04em;color:var(--n500)}.mk-n b{font-weight:500;color:var(--b600)}
+.mk-lab{font-family:var(--mono);font-size:14px;letter-spacing:.04em;color:var(--n500)}
+
+/* 01 the six groups: ruled grid, like "Who it's for" */
+.mk-cats{display:grid;grid-template-columns:repeat(3,1fr)}
+.mk-cats>article{padding:28px clamp(20px,2.6vw,36px) 32px;border-right:var(--line);border-bottom:var(--line);display:grid;gap:14px;align-content:start;transition:background .3s}
+.mk-cats>article:nth-child(3n){border-right:0}
+.mk-cats>article:nth-last-child(-n+3){border-bottom:0}
+.mk-cats>article:hover{background:var(--n25)}
+.mk-cats h4{font:500 15px var(--mono);letter-spacing:.02em;color:var(--b600)}
+.mk-cats h3{font-size:22px;line-height:1.2;letter-spacing:-.02em;max-width:14em;text-wrap:balance}
+.mk-cats p{font-size:15px;line-height:1.5;color:var(--n600)}
+.mk-cats ul{list-style:none;margin:0;padding:14px 0 0;display:grid;gap:8px;border-top:var(--line)}
+.mk-cats li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--n700)}
+.mk-cats li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--b600);margin-top:9px;flex:none}
+@media (max-width:1023px){.mk-cats{grid-template-columns:1fr 1fr}.mk-cats>article:nth-child(3n){border-right:var(--line)}.mk-cats>article:nth-child(2n){border-right:0}.mk-cats>article:nth-last-child(-n+3){border-bottom:var(--line)}.mk-cats>article:nth-last-child(-n+2){border-bottom:0}}
+@media (max-width:640px){.mk-cats{grid-template-columns:1fr}.mk-cats>article{border-right:0!important;border-bottom:var(--line)!important}.mk-cats>article:last-child{border-bottom:0!important}}
+
+/* 02 / 03 offerings: big-number cells, a flow row, plain notes */
+.mk-facts{display:grid;grid-template-columns:repeat(3,1fr)}
+.mk-facts>div{padding:28px clamp(20px,2.6vw,36px);border-right:var(--line);border-bottom:var(--line);display:grid;gap:8px;align-content:start}
+.mk-facts>div:nth-child(3n){border-right:0}
+.mk-facts>div:nth-last-child(-n+3){border-bottom:0}
+.mk-facts .big{font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.04em;color:var(--n950)}
+.mk-facts strong{font-weight:500;color:var(--n950);font-size:16px}
+.mk-facts span{color:var(--n600);font-size:15px;line-height:1.45}
+@media (max-width:899px){.mk-facts{grid-template-columns:1fr 1fr}.mk-facts>div:nth-child(3n){border-right:var(--line)}.mk-facts>div:nth-child(2n){border-right:0}.mk-facts>div:nth-last-child(-n+3){border-bottom:var(--line)}.mk-facts>div:nth-last-child(-n+2){border-bottom:0}}
+@media (max-width:560px){.mk-facts{grid-template-columns:1fr}.mk-facts>div{border-right:0!important;border-bottom:var(--line)!important}.mk-facts>div:last-child{border-bottom:0!important}}
+.mk-flow-h{padding:20px clamp(20px,3.4vw,48px);background:var(--n50)}
+.mk-flow{display:grid;grid-template-columns:repeat(5,1fr)}
+.mk-flow.four{grid-template-columns:repeat(4,1fr)}
+.mk-flow>div{padding:24px clamp(16px,2vw,28px) 28px;border-right:var(--line);display:grid;gap:10px;align-content:start}
+.mk-flow>div:last-child{border-right:0}
+.mk-flow h4{font-size:18px;letter-spacing:-.01em}
+.mk-flow p{font-size:15px;line-height:1.5;color:var(--n600)}
+@media (max-width:1023px){.mk-flow,.mk-flow.four{grid-template-columns:1fr 1fr}.mk-flow>div{border-bottom:var(--line)}.mk-flow>div:nth-child(2n){border-right:0}.mk-flow>div:last-child{border-bottom:0}}
+@media (max-width:560px){.mk-flow,.mk-flow.four{grid-template-columns:1fr}.mk-flow>div{border-right:0}}
+.mk-read{padding:24px clamp(20px,3.4vw,48px) 36px;display:grid;gap:16px}
+.mk-notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 48px}
+.mk-notes li{display:flex;gap:12px;align-items:flex-start;color:var(--n700);font-size:15px;line-height:1.5}
+.mk-notes li i{width:18px;height:18px;flex:none;margin-top:2px;color:var(--b600)}.mk-notes li svg{width:18px;height:18px}
+@media (max-width:899px){.mk-notes{grid-template-columns:1fr}}
+.mk-fine{font-size:14px;line-height:1.5;color:var(--n500);max-width:880px;padding-top:16px;border-top:var(--line)}
+@media (max-width:899px){.shot .bubble,.shot .float{display:none}}
+/* strategy group figures: Liniqo scroll illustrations, 0.85 hairline (5 Dec) */
+.mk-ill{position:relative;height:220px;margin-bottom:6px;border-radius:12px;background:var(--n25);overflow:hidden}
+.mk-ill .lq{inset:4px 0}
+@media (max-width:599px){.mk-ill{height:200px}}
+/* barge offering: money story + fleet (5 Dec) */
+.mk-bg{display:grid;grid-template-columns:1fr 1fr}
+.mk-bg>div{padding:32px clamp(20px,3.4vw,48px) 36px;display:flex;flex-direction:column;gap:22px}
+.mk-bg-a{border-right:var(--line)}
+.mk-wf{display:grid;gap:18px}
+.mk-wf .wr{display:grid;grid-template-columns:1fr auto;row-gap:8px;align-items:baseline}
+.mk-wf .wr span{font-size:15px;color:var(--n600)}
+.mk-wf .wr b{font-size:22px;font-weight:500;letter-spacing:-.02em;color:var(--n950)}
+.mk-wf .wr i{grid-column:1/-1;position:relative;height:10px;border-radius:999px;background:var(--n50);border:1px solid var(--n100);overflow:hidden}
+.mk-wf .wr s{position:absolute;top:0;bottom:0;left:var(--x,0);width:var(--w);background:var(--n300,#c9ccd3);border-radius:999px;transform-origin:0 50%;transform:scaleX(0);transition:transform 1s var(--e-appear,cubic-bezier(.22,1,.36,1))}
+.mk-wf .wr.t s{background:var(--b600)}.mk-wf .wr.t b{color:var(--b600)}
+.mk-wf .wr.k s{background:var(--n950)}
+.mk-wf.go .wr s{transform:none}.mk-wf.go .wr.t s{transition-delay:.35s}.mk-wf.go .wr.k s{transition-delay:.7s}
+.mk-bg-ret{margin-top:auto;display:flex;gap:18px;align-items:center;padding-top:22px;border-top:var(--line)}
+.mk-bg-ret .big{flex:none;font-size:clamp(44px,4.6vw,64px);line-height:1;letter-spacing:-.04em;color:var(--b600)}
+.mk-bg-ret span{display:grid;gap:4px}.mk-bg-ret strong{font-weight:500;color:var(--n950)}.mk-bg-ret small{font-size:14px;line-height:1.45;color:var(--n500)}
+.mk-fleet{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 10px}
+.mk-fleet i{display:block;padding:6px 4px;border-radius:8px;transition:background .5s}
+.mk-fleet svg{display:block;width:100%;height:auto;fill:none;stroke:var(--n300,#c9ccd3);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;transition:stroke .5s}
+.mk-fleet svg .h{fill:#fff;transition:fill .5s}
+.mk-fleet svg .w{stroke:var(--n200)}
+.mk-fleet i.on svg{stroke:var(--b600)}.mk-fleet i.on svg .h{fill:var(--b50)}.mk-fleet i.on svg .w{stroke:color-mix(in srgb,var(--b600) 45%,#fff)}
+.mk-bg-row{display:grid;grid-template-columns:1fr 1fr;border-top:var(--line);margin-top:auto}
+.mk-bg-row>div{padding-top:20px;display:grid;gap:6px}.mk-bg-row>div+div{border-left:var(--line);padding-left:clamp(16px,2vw,28px)}
+.mk-bg-row .big{font-size:clamp(36px,3.6vw,52px);line-height:1;letter-spacing:-.04em;color:var(--n950)}
+.mk-bg-row span{font-size:14px;color:var(--n600)}
+.mk-bg-cap{display:flex;gap:8px;align-items:center;margin:0;font-size:13px;color:var(--n500)}.mk-bg-cap i{width:8px;height:8px;border-radius:50%;background:var(--b600);flex:none}
+.mk-steps{position:relative}
+.mk-steps::before{content:"";position:absolute;left:0;top:0;height:2px;width:calc(var(--sp,0)*100%);background:var(--b600);transition:width .6s var(--e-appear,ease)}
+.mk-steps>div{transition:background .4s}.mk-steps>div.on{background:var(--n25)}.mk-steps>div.on .mk-n b{color:var(--b600)}
+@media (max-width:899px){.mk-bg{grid-template-columns:1fr}.mk-bg-a{border-right:0;border-bottom:var(--line)}}
+@media (prefers-reduced-motion:reduce){.mk-wf .wr s{transform:none;transition:none}.mk-steps::before{transition:none}}
+/* solar offering: what $10,000 puts to work + 20-year timeline (5 Dec) */
+.mk-sol{display:grid;grid-template-columns:1fr 1fr}
+.mk-sol>div{padding:32px clamp(20px,3.4vw,48px) 36px;display:flex;flex-direction:column;gap:22px}
+.mk-sol-a{border-right:var(--line)}
+.mk-sol-in{display:flex;align-items:center;gap:clamp(14px,2vw,28px);padding-bottom:22px;border-bottom:var(--line)}
+.mk-sol-in>div{display:grid;gap:4px}.mk-sol-in b{font-size:clamp(34px,3.4vw,48px);font-weight:500;line-height:1;letter-spacing:-.04em;color:var(--n950)}
+.mk-sol-in>div:last-child b{color:var(--b600)}.mk-sol-in span{font-size:14px;color:var(--n600)}
+.mk-sol-in em{font-style:normal;font-size:24px;color:var(--n300,#c9ccd3)}
+.mk-sol-note{margin:auto 0 0;font-size:14px;line-height:1.5;color:var(--n500)}
+.mk-panels{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.mk-panels i{display:block}
+.mk-panels svg{display:block;width:100%;height:auto;fill:none;stroke:var(--n300,#c9ccd3);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;transition:stroke .5s}
+.mk-panels svg .p{fill:#fff;transition:fill .5s}.mk-panels svg .g{stroke:var(--n200)}
+.mk-panels i.on svg{stroke:var(--b600)}.mk-panels i.on svg .p{fill:var(--b50)}.mk-panels i.on svg .g{stroke:color-mix(in srgb,var(--b600) 40%,#fff)}
+.mk-tl{--pad:18%;position:relative;height:168px;margin-top:4px}
+.mk-tl .ax{position:absolute;left:var(--pad);right:0;bottom:0;height:22px;border-top:1px solid var(--n200)}
+.mk-tl .ax span{position:absolute;top:6px;left:calc(var(--y)/20*100%);transform:translateX(-50%);font:12px var(--mono);color:var(--n500)}
+.mk-tl .ax span::before{content:"";position:absolute;left:50%;top:-10px;height:6px;width:1px;background:var(--n300,#c9ccd3)}
+.mk-tl .ax span:first-child{transform:none}.mk-tl .ax span:last-child{transform:translateX(-100%)}
+.mk-tl .ppa{position:absolute;left:var(--pad);right:0;bottom:44px;display:grid;gap:8px}
+.mk-tl .ppa s{display:block;height:10px;border-radius:999px;background:var(--n50);border:1px solid var(--n100);position:relative;overflow:hidden}
+.mk-tl .ppa s::after{content:"";position:absolute;inset:0;width:calc(var(--sp,0)*100%);background:var(--b600);border-radius:999px}
+.mk-tl .ppa span,.mk-tl .cb span{font-size:13px;color:var(--n600)}
+.mk-tl .cb{position:absolute;left:0;width:calc(var(--pad) - 8px);bottom:44px;display:grid;gap:8px;text-align:left}
+.mk-tl .cb::before{content:"";order:2;height:10px;border:1px dashed var(--b600);border-radius:999px;background:var(--b50)}
+.mk-tl .cb span{order:1;line-height:1.3}
+.mk-tl .ex{position:absolute;left:calc(var(--pad) + (100% - var(--pad))*6/20);top:0;bottom:22px;border-left:1px dashed var(--n300,#c9ccd3);padding-left:8px;display:grid;align-content:start;gap:2px}
+.mk-tl .ex b{font:500 12px var(--mono);color:var(--b600)}.mk-tl .ex span{font-size:13px;color:var(--n600)}
+.mk-tl .sun{position:absolute;bottom:72px;left:calc(var(--pad) + (100% - var(--pad))*var(--sp,0));transform:translateX(-50%)}
+.mk-tl .sun i{display:block;width:18px;height:18px;border-radius:50%;background:#fff;border:1.5px solid var(--b600);box-shadow:0 0 0 5px var(--b50)}
+@media (max-width:899px){.mk-sol{grid-template-columns:1fr}.mk-sol-a{border-right:0;border-bottom:var(--line)}}
+@media (max-width:599px){.mk-tl{--pad:26%}.mk-panels{gap:6px}}
+/* Inside your app: small, clean app windows from the Pandora platform (5 Dec) */
+.mk-ui{height:230px;margin-bottom:8px;border-radius:12px;background:var(--n25);padding:16px;display:grid;align-content:center;overflow:hidden}
+.mk-ui .w{background:#fff;border:var(--line);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px -12px rgba(17,19,24,.12)}
+.mk-ui .h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:var(--line)}
+.mk-ui .h b{flex:1;font-weight:600;font-size:14px;color:var(--n950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-ui .pill-g{height:22px;padding:0 8px;font-size:12px;font-style:normal;border-radius:6px;white-space:nowrap}
+.mk-ui .pill-g svg{width:11px;height:11px}
+.mk-ui .pill-g.ok{background:#ecfdf3;color:#067647}.mk-ui .pill-g.b{background:var(--b50);color:var(--b600)}
+.mk-ui .r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:var(--line)}
+.mk-ui .r:last-child{border-bottom:0}
+.mk-ui .r>i{width:28px;height:28px;border-radius:8px;background:var(--b50);color:var(--b600);display:grid;place-items:center}.mk-ui .r>i svg{width:15px;height:15px}
+.mk-ui .r span{display:grid;line-height:1.25;min-width:0}.mk-ui .r b{font-weight:500;font-size:13px;color:var(--n950)}.mk-ui .r small{font-size:12px;color:var(--n500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-ui .m{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;padding:8px 12px;border-bottom:var(--line)}
+.mk-ui .m:last-child{border-bottom:0}
+.mk-ui .m span{font-size:13px;color:var(--n950)}.mk-ui .m small{font-size:12px;color:var(--n500)}
+.mk-ui .m i{grid-column:1/-1;grid-row:2;height:4px;border-radius:999px;background:var(--n50);position:relative;overflow:hidden}
+.mk-ui .m i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--b600);border-radius:999px}
+.mk-ui .m:nth-child(n+3) i::after{background:var(--n300,#c9ccd3)}
+.mk-ui .m small{grid-column:2;grid-row:1}
+.mk-ui .t{display:grid;grid-template-columns:1fr 1fr}
+.mk-ui .t>div{padding:12px;display:grid;gap:4px;align-content:start}.mk-ui .t>div+div{border-left:var(--line)}
+.mk-ui .t small{font-size:12px;color:var(--n500)}.mk-ui .t b{font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--n950)}
+.mk-ui .t>div:first-child b{color:var(--b600)}
+.mk-ui .t i{height:4px;border-radius:999px;background:var(--n50);position:relative;overflow:hidden;margin-top:6px}
+.mk-ui .t i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--b600);border-radius:999px}
+.mk-ui .k{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:var(--line);font-size:12px;color:var(--n600)}
+.mk-ui .k>i{width:6px;height:6px;border-radius:50%;background:#f5a524;flex:none}.mk-ui .k span{flex:1}
+.mk-ui .s{display:grid;padding:4px 12px}
+.mk-ui .s>div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:8px 0;position:relative}
+.mk-ui .s>div+div{border-top:var(--line)}
+.mk-ui .s>div>i{width:20px;height:20px;border-radius:50%;border:1px solid var(--n200);display:grid;place-items:center;color:#fff}
+.mk-ui .s .d>i{background:var(--b600);border-color:var(--b600)}.mk-ui .s .d>i svg{width:11px;height:11px}
+.mk-ui .s .n>i{border-color:var(--b600);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 10px var(--b600)}
+.mk-ui .s span{display:grid;line-height:1.25}.mk-ui .s b{font-weight:500;font-size:13px;color:var(--n950)}.mk-ui .s small{font-size:12px;color:var(--n500)}
+.mk-ui .s .x b{color:var(--n500)}
+@media (max-width:1180px) and (min-width:900px){.mk-flow.four{grid-template-columns:1fr 1fr}.mk-flow.four>div:nth-child(2){border-right:0}.mk-flow.four>div:nth-child(-n+2){border-bottom:var(--line)}}
+/* solar timeline v2: panels fill the space, a clean 20-year track (5 Dec) */
+.mk-sol-b{justify-content:space-between}
+.mk-panels{grid-template-columns:repeat(3,1fr);gap:16px clamp(16px,2.4vw,32px);padding:2px clamp(0px,1vw,12px)}
+.mk-panels svg{stroke-width:1}
+.mk-tl2{display:grid;grid-template-columns:clamp(96px,22%,150px) 1fr;column-gap:14px;align-items:start}
+.mk-tl2 .cb{display:grid;gap:8px;padding-top:44px}
+.mk-tl2 .cb span{font-size:13px;line-height:1.3;color:var(--n600)}
+.mk-tl2 .cb s{display:block;height:14px;border:1px dashed var(--b600);border-radius:999px;background:var(--b50)}
+.mk-tl2 .cb small{font:12px var(--mono);color:var(--n500)}
+.mk-tl2 .trk{position:relative;padding-top:62px}
+.mk-tl2 .ex{position:absolute;left:30%;top:0;bottom:30px;border-left:1px dashed var(--n300,#c9ccd3);padding-left:8px;display:grid;align-content:start;gap:2px}
+.mk-tl2 .ex b{font:500 12px var(--mono);color:var(--b600)}.mk-tl2 .ex span{font-size:13px;color:var(--n600)}
+.mk-tl2 .bar{position:relative;height:14px;border-radius:999px;background:var(--n50);border:1px solid var(--n100)}
+.mk-tl2 .bar s{position:absolute;inset:0 auto 0 0;width:calc(var(--sp,0)*100%);background:var(--b600);border-radius:999px}
+.mk-tl2 .sun{position:absolute;top:50%;left:calc(var(--sp,0)*100%);width:20px;height:20px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:1.5px solid var(--b600);box-shadow:0 0 0 5px var(--b50)}
+.mk-tl2 .cap{margin:10px 0 0;font-size:13px;color:var(--n600)}
+.mk-tl2 .ax{position:relative;height:30px;margin-top:12px;border-top:1px solid var(--n200)}
+.mk-tl2 .ax span{position:absolute;top:8px;left:calc(var(--y)/20*100%);transform:translateX(-50%);font:12px var(--mono);color:var(--n500)}
+.mk-tl2 .ax span::before{content:"";position:absolute;left:50%;top:-8px;height:6px;width:1px;background:var(--n300,#c9ccd3)}
+.mk-tl2 .ax span.m::before{height:3px;background:var(--n200)}
+.mk-tl2 .ax span:first-child{transform:none}.mk-tl2 .ax span:first-child::before{left:0}
+.mk-tl2 .ax span:last-child{transform:translateX(-100%)}.mk-tl2 .ax span:last-child::before{left:auto;right:0}
+@media (max-width:599px){.mk-tl2{grid-template-columns:84px 1fr}.mk-tl2 .ax span.m{display:none}}
+.mk-tl2 .cb{padding-top:62px;gap:10px}.mk-tl2 .cb s{order:-1}.mk-tl2 .cb small{display:none}
+.mk-sol-ill{height:250px;margin:0}
+@media (max-width:599px){.mk-sol-ill{height:210px}}
+.mk-sol-ill{height:310px}.mk-sol-ill .lq{inset:-6px -10px}
+@media (max-width:599px){.mk-sol-ill{height:250px}}
+/* solar timeline compressed (5 Dec) */
+.mk-sol-b{gap:18px}
+.mk-tl2 .trk{padding-top:30px}
+.mk-tl2 .cb{padding-top:30px;gap:6px}
+.mk-tl2 .ex{display:flex;gap:6px;align-items:baseline;bottom:24px}
+.mk-tl2 .ex span::before{content:"· ";color:var(--n400,#9aa1ad)}
+.mk-tl2 .cap{margin-top:6px}
+.mk-tl2 .ax{height:24px;margin-top:8px}.mk-tl2 .ax span{top:6px}
+.mk-tl2 .cb span{font-size:12.5px}
+/* solar section compacted, graphic size unchanged (5 Dec) */
+.mk-sol>div{padding:24px clamp(20px,3.4vw,48px) 24px}
+.mk-sol-b{gap:12px}
+.mk-tl2 .trk{padding-top:26px}.mk-tl2 .cb{padding-top:26px}
+.mk-tl2 .ax{height:20px;margin-top:6px}.mk-tl2 .ax span{top:4px}
+.mk-sol-b .mk-bg-cap{margin-top:2px}
+/* solar: a little more compact, illustration unchanged (5 Dec) */
+.mk-sol>div{padding-top:20px;padding-bottom:20px}
+.mk-sol-b{gap:10px}
+.mk-tl2{grid-template-columns:clamp(110px,24%,150px) 1fr}
+.mk-tl2 .cb span{white-space:nowrap;font-size:12px}
+.mk-tl2 .trk,.mk-tl2 .cb{padding-top:24px}
+.mk-tl2 .cap{margin-top:4px;font-size:12.5px}
+.mk-sol>div.mk-sol-b{padding-top:16px;padding-bottom:16px;gap:8px}
+.mk-tl2 .trk,.mk-tl2 .cb{padding-top:22px}
+.mk-tl2 .ax{margin-top:4px}
+.mk-sol-ill{height:276px}.mk-sol-ill .lq{inset:-14px -10px -20px}
+@media (max-width:599px){.mk-sol-ill{height:226px}.mk-sol-ill .lq{inset:-10px -10px -14px}}
+/* Inside your app v2: cards in the How it works card style (header bar, ruled rows, footer) (5 Dec) */
+.mk-flow.four .mk-ui{height:340px;margin-bottom:10px;padding:0;background:#fff;border:var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;align-content:stretch}
+.mk-ui .h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:var(--line);background:var(--n25)}
+.mk-ui .h .mm{flex:none;display:grid;place-items:center}
+.mk-ui .h .tt{flex:1;min-width:0;display:grid;line-height:1.25}
+.mk-ui .h .tt b{font-weight:600;font-size:15px;color:var(--n950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-ui .h .tt small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--n600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-ui .h .tt small i.on{width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
+.mk-ui .h .ct{display:flex;align-items:baseline;gap:2px;font-family:var(--mono)}.mk-ui .h .ct b{font-size:22px;font-weight:500;color:var(--n950)}.mk-ui .h .ct small{font-size:12px;color:var(--n500)}
+.mk-ui .bd{flex:1;display:flex;flex-direction:column;min-height:0}
+.mk-ui .bd>.r,.mk-ui .bd>.m{flex:1;align-content:center}
+.mk-ui .r{padding:10px 14px}
+.mk-ui .r>i{width:34px;height:34px;border-radius:10px}.mk-ui .r>i svg{width:17px;height:17px}
+.mk-ui .r b,.mk-ui .m span,.mk-ui .s b{font-size:14px}
+.mk-ui .m{padding:10px 14px;gap:8px 10px}
+.mk-ui .m i{height:5px}
+.mk-ui .t{flex:1}.mk-ui .t>div{padding:16px 14px;align-content:center}
+.mk-ui .t b{font-size:22px}
+.mk-ui .k{padding:12px 14px}
+.mk-ui .s{flex:1;display:grid;grid-auto-rows:1fr;padding:0 14px}
+.mk-ui .s>div{padding:8px 0}
+.mk-ui .s>div>i{width:22px;height:22px}
+.mk-ui .ft{display:flex;align-items:center;gap:8px;padding:11px 14px;border-top:var(--line);font-size:13px;color:var(--n600)}
+.mk-ui .ft svg{width:13px;height:13px;color:var(--b600);flex:none}
+@media (max-width:899px){.mk-flow.four .mk-ui{height:auto;min-height:300px}}
+/* Inside your app: topic icons in the header + hover (5 Dec) */
+.mk-ui .h .mm{width:36px;height:36px;border-radius:10px;background:var(--b50);color:var(--b600);transition:background .3s,color .3s}
+.mk-ui .h .mm svg{width:19px;height:19px}
+.mk-flow.four>div{transition:background .3s}
+.mk-flow.four>div:hover{background:var(--n25)}
+.mk-flow.four>div:hover .mk-ui{border-color:var(--n200)}
+.mk-flow.four>div:hover .mk-ui .h .mm{background:var(--b600);color:#fff}
+.mk-ui{transition:border-color .3s}
+.mk-ui .r,.mk-ui .m,.mk-ui .s>div{transition:background .25s}
+.mk-ui .r:hover,.mk-ui .m:hover{background:var(--n25)}
+.mk-ui .r>i{transition:background .25s,color .25s}.mk-ui .r:hover>i{background:var(--b600);color:#fff}
+.mk-ui .m i::after,.mk-ui .t i::after{transform-origin:0 50%;transition:transform .6s var(--e-appear,cubic-bezier(.22,1,.36,1))}
+.mk-flow.four>div:hover .mk-ui .m i::after,.mk-flow.four>div:hover .mk-ui .t i::after{animation:mkGrow .8s var(--e-appear,cubic-bezier(.22,1,.36,1))}
+@keyframes mkGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.mk-ui .s .n>i{transition:box-shadow .3s}.mk-flow.four>div:hover .mk-ui .s .n>i{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 10px var(--b600),0 0 0 4px var(--b50)}
+@media (prefers-reduced-motion:reduce){.mk-flow.four>div:hover .mk-ui .m i::after,.mk-flow.four>div:hover .mk-ui .t i::after{animation:none}}
+/* header: Pandora mascot in a ringed circle (as on How it works), a different expression per card */
+.mk-ui .h .mm{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--b600);color:var(--b600)}
+.mk-flow.four>div:hover .mk-ui .h .mm{background:#fff;color:var(--b600);box-shadow:0 0 0 4px var(--b50)}
+/* topic badge on the mascot */
+.mk-ui .h .mm{position:relative}
+.mk-ui .h .mm .bdg{position:absolute;right:-5px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:var(--b600);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--n25);transition:transform .3s var(--e-appear,ease)}
+.mk-ui .h .mm .bdg svg{width:10px;height:10px}
+.mk-flow.four>div:hover .mk-ui .h .mm .bdg{transform:scale(1.15) rotate(-8deg)}
+@media (prefers-reduced-motion:reduce){.mk-flow.four>div:hover .mk-ui .h .mm .bdg{transform:none}}
+/* simple: mascot + small topic icon, no rings or badge circles */
+.mk-ui .h .mm{width:34px;height:30px;border:0;border-radius:0;background:none;place-items:center start}
+.mk-flow.four>div:hover .mk-ui .h .mm{box-shadow:none;background:none}
+.mk-ui .h .mm pandora-mascot{width:26px;height:26px}
+.mk-ui .h .mm .bdg{right:-4px;bottom:-3px;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;color:var(--b600)}
+.mk-ui .h .mm .bdg svg{width:14px;height:14px;stroke-width:2.2;filter:drop-shadow(0 0 1.5px var(--n25)) drop-shadow(0 0 1.5px var(--n25))}
+/* outline mascot in a neutral ink, topic icon stays blue */
+.mk-ui .h .mm pandora-mascot{color:var(--n800,#2b2f36);--pm-stroke:15}
+.mk-flow.four>div:hover .mk-ui .h .mm pandora-mascot{color:var(--n950)}
+/* whole icon in neutral ink: mascot outline + topic icon */
+.mk-ui .h .mm .bdg{color:var(--n800,#2b2f36)}
+.mk-flow.four>div:hover .mk-ui .h .mm .bdg{color:var(--n950)}
+/* rich blue brand icon, gently alive: mascot sways and bobs, topic icon bounces (5 Dec) */
+.mk-ui .h .mm pandora-mascot,.mk-ui .h .mm .bdg,.mk-flow.four>div:hover .mk-ui .h .mm pandora-mascot,.mk-flow.four>div:hover .mk-ui .h .mm .bdg{color:var(--b600)}
+.mk-ui .h .mm pandora-mascot{transform-origin:50% 90%;animation:mkSway 3.2s ease-in-out infinite}
+.mk-ui .h .mm .bdg{animation:mkHop 3.2s cubic-bezier(.34,1.4,.64,1) infinite}
+.mk-flow.four>div:nth-child(2) .mk-ui .h .mm>*{animation-delay:-.8s}
+.mk-flow.four>div:nth-child(3) .mk-ui .h .mm>*{animation-delay:-1.6s}
+.mk-flow.four>div:nth-child(4) .mk-ui .h .mm>*{animation-delay:-2.4s}
+.mk-flow.four>div:hover .mk-ui .h .mm>*{animation-duration:1.6s}
+@keyframes mkSway{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-6deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-2px) rotate(6deg)}}
+@keyframes mkHop{0%,40%,100%{transform:translate(0,0) rotate(0)}52%{transform:translate(1px,-5px) rotate(-12deg)}64%{transform:translate(0,0) rotate(0)}72%{transform:translate(0,-2px) rotate(6deg)}80%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.mk-ui .h .mm pandora-mascot,.mk-ui .h .mm .bdg{animation:none}}
+/* ---- Marketplace hero v3 (5 Dec): headline + strategy finder card, then a ruled marquee of all 33 ---- */
+.mkh{display:block;padding-bottom:0}
+.mkh-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:clamp(40px,5vw,88px);align-items:center;padding-bottom:clamp(48px,6vw,88px)}
+.mkh .eye{margin-bottom:22px}
+.mkh .h1{font-size:clamp(40px,5vw,76px)}
+.mkh .lead{margin:28px 0 34px;max-width:560px}
+.mkh .acts{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.mkh .hw-link{font-size:16px;color:var(--n950);text-decoration:none;border-bottom:1px solid var(--n300,#c9ccd3);padding-bottom:2px}.mkh .hw-link:hover{border-color:var(--b600);color:var(--b600)}
+.mkf{background:#fff;border:var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(17,19,24,.18)}
+.mkf .h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:var(--line);background:var(--n25)}
+.mkf .h>span:nth-child(2){flex:1;display:grid;line-height:1.25}.mkf .h b{font-weight:600;font-size:16px;color:var(--n950)}.mkf .h small{font-size:13px;color:var(--n600)}
+.mkf .ct{display:flex;align-items:baseline;gap:2px;font-family:var(--mono)}.mkf .ct b{font-size:24px;font-weight:500}.mkf .ct small{font-size:12px;color:var(--n500)}
+.mkf .chips{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;border-bottom:var(--line)}
+.mkf .chips button{height:34px;padding:0 14px;border-radius:999px;border:var(--line);background:#fff;font:500 14px var(--sans);color:var(--n700,#3a3f48);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mkf .chips button:hover{border-color:var(--n300,#c9ccd3)}
+.mkf .chips button.on{background:var(--b50);border-color:var(--b600);color:var(--b600)}
+.mkf .chips button:focus-visible{outline:2px solid var(--b600);outline-offset:2px}
+.mkf .lists{position:relative;min-height:232px}
+.mkf .fl{list-style:none;margin:0;padding:0;position:absolute;inset:0;display:grid;grid-auto-rows:1fr;opacity:0;pointer-events:none}
+.mkf .fl.on{opacity:1;pointer-events:auto;position:relative}
+.mkf .fl li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 16px;border-bottom:var(--line);transition:background .25s}
+.mkf .fl li:last-child{border-bottom:0}.mkf .fl li:hover{background:var(--n25)}
+.mkf .fl li span{display:grid;line-height:1.3;min-width:0}.mkf .fl li b{font-weight:500;font-size:14px;color:var(--n950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mkf .fl li small{font:12px var(--mono);color:var(--n500)}
+.mkf .fl li .pill-g{height:24px;font-size:12px;font-style:normal;border-radius:6px}.mkf .fl li .pill-g.b{background:var(--b50);color:var(--b600)}
+.mkf .fl.on li{animation:mkfIn .5s var(--e-appear,cubic-bezier(.22,1,.36,1)) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes mkfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mkf .ft{display:flex;align-items:center;gap:8px;padding:11px 16px;border-top:var(--line);font-size:13px;color:var(--n600)}.mkf .ft svg{width:13px;height:13px;color:var(--b600);flex:none}
+.mkq{--g:clamp(20px,3.4vw,48px);margin:0 calc(-1*var(--g));border-top:var(--line);overflow:hidden;background:#fff}
+.mkq .row{overflow:hidden;border-bottom:var(--line)}
+.mkq .tr{display:flex;width:max-content;animation:mkq 70s linear infinite}
+.mkq .row.rev .tr{animation-direction:reverse;animation-duration:80s}
+.mkq:hover .tr{animation-play-state:paused}
+.mkq .tr span{display:grid;gap:2px;padding:14px 26px;border-right:var(--line);white-space:nowrap;line-height:1.25;transition:background .2s}
+.mkq .tr span:hover{background:var(--n25)}
+.mkq .tr b{font-weight:500;font-size:15px;color:var(--n950)}.mkq .tr small{font:12px var(--mono);color:var(--b600)}
+@keyframes mkq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:1099px){.mkh-top{grid-template-columns:1fr}.mkf{max-width:560px}}
+@media (prefers-reduced-motion:reduce){.mkq .tr{animation:none}.mkf .fl.on li{animation:none}}
+.mkf .lists{min-height:0}.mkf .fl.on li{min-height:52px}
+/* hero finder v2 (5 Dec): minimal ring of all 33 strategies, the matched ones light up */
+.mkf2{background:#fff;border:var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(17,19,24,.16)}
+.mkf2 .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:var(--line)}
+.mkf2 .tabs button{position:relative;height:48px;border:0;background:#fff;font:500 14px var(--sans);color:var(--n500);cursor:pointer;transition:color .2s}
+.mkf2 .tabs button+button{border-left:var(--line)}
+.mkf2 .tabs button::after{content:"";position:absolute;left:0;right:100%;bottom:-1px;height:2px;background:var(--b600);transition:right .45s var(--e-appear,ease)}
+.mkf2 .tabs button.on{color:var(--n950)}.mkf2 .tabs button.on::after{right:0}
+.mkf2 .tabs button:hover{color:var(--n950)}
+.mkf2 .tabs button:focus-visible{outline:2px solid var(--b600);outline-offset:-2px}
+.mkf2 .bd{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,2.4vw,32px);align-items:center;padding:26px clamp(18px,2vw,28px)}
+.mkf2 .ring{position:relative;width:clamp(170px,15vw,210px);aspect-ratio:1}
+.mkf2 .ring svg{width:100%;height:100%;display:block}
+.mkf2 .ring circle{fill:var(--n100);transition:fill .5s,r .5s}
+.mkf2 .ring circle.on{fill:var(--b600);r:4.4}
+.mkf2 .ring .c{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center}
+.mkf2 .ring .c b{font-size:34px;font-weight:500;letter-spacing:-.03em;color:var(--n950);line-height:1}.mkf2 .ring .c b small{font:13px var(--mono);color:var(--n500);margin-left:2px}
+.mkf2 .ring .c span{font-size:12.5px;color:var(--n500)}
+.mkf2 .lists{position:relative}
+.mkf2 .fl{list-style:none;margin:0;padding:0;display:none}
+.mkf2 .fl.on{display:grid}
+.mkf2 .fl li{display:grid;gap:2px;padding:11px 0 11px 18px;border-bottom:var(--line);position:relative;line-height:1.3;animation:mkfIn .5s var(--e-appear,cubic-bezier(.22,1,.36,1)) both;animation-delay:calc(var(--i)*70ms)}
+.mkf2 .fl li:last-child{border-bottom:0}
+.mkf2 .fl li::before{content:"";position:absolute;left:2px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--b600)}
+.mkf2 .fl li b{font-weight:500;font-size:14px;color:var(--n950)}.mkf2 .fl li small{font:12px var(--mono);color:var(--n500)}
+.mkf2 .ft{display:flex;align-items:center;gap:8px;margin:0;padding:11px 18px;border-top:var(--line);font-size:13px;color:var(--n500)}.mkf2 .ft svg{width:13px;height:13px;color:var(--b600);flex:none}
+@media (max-width:520px){.mkf2 .bd{grid-template-columns:1fr;justify-items:center}.mkf2 .lists{width:100%}}
+@media (prefers-reduced-motion:reduce){.mkf2 .fl li{animation:none}}
+.mkf2 .tabs button{border-radius:0;box-shadow:none;margin:0;padding:0 8px;background:#fff;border:0;border-bottom:0;line-height:1.25}.mkf2 .tabs button+button{border-left:var(--line)}.mkf2 .tabs{gap:0;padding:0;background:#fff}
+/* hero figure: Liniqo strategy shelf on a soft plate (5 Dec) */
+.mkh-fig{position:relative;height:clamp(360px,34vw,460px);border-radius:12px;background:var(--n25);overflow:hidden}
+.mkh-fig .lq{inset:10px 10px 44px}
+.mkh-fig .cap{position:absolute;left:0;right:0;bottom:0;margin:0;display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-top:var(--line);font:12px var(--mono);color:var(--n500)}
+.mkh-fig .cap span:first-child{color:var(--b600)}
+@media (max-width:1099px){.mkh-fig{max-width:620px;height:360px}}
+@media (max-width:520px){.mkh-fig{height:300px}.mkh-fig .cap span:last-child{display:none}}
+
+/* fleet scroll (5 Dec): waves drift with scroll */
+.mk-fleet i{will-change:transform,opacity}.mk-fleet svg .w{transform:translateX(var(--wv,0));transition:stroke .5s}
+.mk-bg-b .mk-lab b{font-weight:500;color:var(--b600)}
+
+/* hero, 7 Dec: no plate or caption, bigger shelf, title on three lines */
+.mkh-fig{background:none;border-radius:0;overflow:visible;height:clamp(420px,40vw,560px)}
+.mkh-fig .lq{inset:0}
+.mkh .h1 .grad{white-space:nowrap}
+@media (min-width:1100px){.mkh-top{grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr)}.mkh .h1{font-size:clamp(40px,4.7vw,72px);max-width:11.6em}}
+@media (max-width:1099px){.mkh-fig{height:400px}}
+@media (max-width:520px){.mkh-fig{height:320px}}
+.mkq .tr span{padding:26px 40px;gap:6px}.mkq .tr b{font-size:16px}
+/* 7 Dec: strategy cards lean; brand blue kept to the figures only (10/30/60) */
+.mk-cats h4{color:var(--n500)}.mk-cats .mk-n,.mk-cats .mk-n b{color:var(--n400,#9aa1ad)}
+.mk-cats>article{gap:12px;padding-bottom:44px}
+.mkq .tr small{color:var(--n500)}
+/* barge money story, 7 Dec: one $500K bar that the $175K tax saving splits off, leaving $325K at risk */
+.mk-split{display:grid;gap:12px;margin-top:6px}
+.mk-split .top{display:flex;justify-content:space-between;align-items:baseline}
+.mk-split .top span{font-size:15px;color:var(--n600)}.mk-split .top b{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.mk-split .brk{height:10px;border:1px solid var(--n300,#c9ccd3);border-bottom:0;border-radius:4px 4px 0 0}
+.mk-split .bar{display:flex;gap:0;height:64px;transition:gap .8s cubic-bezier(.22,1,.36,1) .4s}
+.mk-split .bar s{position:relative;display:flex;align-items:center;padding:0 16px;border-radius:10px;transition:transform .8s cubic-bezier(.22,1,.36,1) .4s}
+.mk-split .bar s.k{flex:65;background:var(--n100,#eef0f3);border:1px solid var(--n200)}
+.mk-split .bar s.t{flex:35;justify-content:flex-end;border:1px dashed var(--b600);background:repeating-linear-gradient(135deg,#fff 0 6px,color-mix(in srgb,var(--b600) 12%,#fff) 6px 7px)}
+.mk-split .bar em{font-style:normal;font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--n950)}
+.mk-split .bar s.t em{color:var(--b600)}
+.mk-split.go .bar{gap:10px}.mk-split.go .bar s.t{transform:translateY(-6px) rotate(1.5deg)}
+.mk-split .leg{display:flex;gap:10px}
+.mk-split .leg span{display:grid;gap:2px}.mk-split .leg .k{flex:65}.mk-split .leg .t{flex:35;text-align:right}
+.mk-split .leg b{font-size:14px;font-weight:500;color:var(--n950)}.mk-split .leg small{font-size:13px;color:var(--n500)}
+.mk-bg-ret .big{color:var(--n950)}
+@media (prefers-reduced-motion:reduce){.mk-split .bar,.mk-split .bar s{transition:none}}
+.mk-split .bar s{text-decoration:none}
+/* fleet, 7 Dec: graphics only. A barge on hire carries a "$" coin and rides the water */
+.mk-fleet{gap:18px 14px;margin-top:8px}
+.mk-fleet i{position:relative;padding:22px 4px 6px}
+.mk-fleet i::after{content:"$";position:absolute;left:50%;top:0;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:1px solid var(--b600);background:#fff;color:var(--b600);font:500 11px/18px var(--mono);text-align:center;opacity:0;transform:translateY(8px) scale(.6);transition:opacity .35s,transform .45s cubic-bezier(.34,1.5,.64,1)}
+.mk-fleet i.on::after{opacity:1;transform:none}
+.mk-fleet i.on svg{animation:mkRide 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.13s)}
+@keyframes mkRide{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.mk-fleet i.on svg{animation:none}}
+.mk-fleet i.on svg{stroke:var(--n950)}.mk-fleet i.on svg .h{fill:#fff}.mk-fleet i.on svg .w{stroke:var(--n300,#c9ccd3)}
+/* split bar v2 (7 Dec): one $500K outline; ink fills what you put in, the tax saving is the empty hatched part */
+.mk-split{gap:14px}
+.mk-split .bar{gap:0!important;height:60px;padding:4px;border:1px solid var(--n200);border-radius:14px;background:#fff}
+.mk-split .bar s{border-radius:10px;transform:none!important;transition:flex-grow 1s cubic-bezier(.22,1,.36,1) .3s}
+.mk-split .bar s.k{flex:100;background:var(--n950);border:0}
+.mk-split .bar s.k em{color:#fff}
+.mk-split .bar s.t{flex:0;overflow:hidden;border:0;background:repeating-linear-gradient(135deg,transparent 0 7px,var(--n200) 7px 8px);margin-left:4px}
+.mk-split .bar s.t em{font-size:17px;white-space:nowrap}
+.mk-split.go .bar s.k{flex:65}.mk-split.go .bar s.t{flex:35}
+.mk-split .leg{padding:0 4px}
+.mk-split .leg b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.mk-split .leg .k b::before{background:var(--n950)}.mk-split .leg .t b::before{background:repeating-linear-gradient(135deg,#fff 0 2px,var(--n400,#9aa1ad) 2px 3px);border:1px solid var(--n300,#c9ccd3)}
+.mk-bg-a{display:flex;flex-direction:column}.mk-bg-ret{margin-top:40px!important}
+.mk-sol-b{display:flex;flex-direction:column}.mk-sol-b .mk-sol-ill{flex:1;min-height:360px;height:auto}
+.mk-sol-b .mk-sol-ill{background:none}
+.mk-sol-ax{position:relative;height:30px;margin:6px 8px 0;border-top:1px solid var(--n200)}
+.mk-sol-ax span{position:absolute;left:calc(var(--y)/20*100%);top:0;transform:translateX(-50%);font:12px var(--mono);color:var(--n500);padding-top:10px}
+.mk-sol-ax span::before{content:"";position:absolute;left:50%;top:0;width:1px;height:7px;background:var(--n300,#c9ccd3)}
+.mk-sol-ax span.m::before{height:4px;background:var(--n200)}
+.mk-sol-axl{margin:6px 8px 0;font:12px var(--mono);color:var(--n400,#9aa1ad);text-align:center}
+.mk-sol-a .mk-split.go .bar s.k{flex:10}.mk-sol-a .mk-split.go .bar s.t{flex:90}
+.mk-sol-a .mk-split .bar s.k{padding:0 12px}
+.mk-sol-a .mk-split.go .bar s.k{flex:17}.mk-sol-a .mk-split.go .bar s.t{flex:83}.mk-sol-a .mk-split .bar s.k em{font-size:17px}
+.mk-sol ~ .mk-steps p,main>section:nth-of-type(4) .mk-steps p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(2*1.5em)}
+/* Inside your app, 7 Dec: less blue (mascot keeps the brand), no card footers, more air */
+.mk-flow.four .mk-ui .ft{display:none}
+.mk-flow.four>div{padding-top:36px;padding-bottom:44px;gap:22px}
+.mk-flow.four .mk-ui .r,.mk-flow.four .mk-ui .mr{padding-top:16px;padding-bottom:16px}
+.mk-flow.four .mk-ui [style*="--v"] i::after,.mk-flow.four .mk-ui .bar s,.mk-flow.four .mk-ui .mb s,.mk-flow.four .mk-ui progress{background:var(--n950)!important}
+.mk-flow.four .mk-ui b.num,.mk-flow.four .mk-ui .neg{color:var(--n950)!important}
+.mk-flow.four .mk-ui .pill-g.b{background:var(--n50);color:var(--n700,#3b3f46)}
+.mk-flow.four .mk-ui .ck.on,.mk-flow.four .mk-ui .ck{border-color:var(--n950)}
+.mk-flow.four .mk-ui .m i::after,.mk-flow.four .mk-ui .t i::after{background:var(--n950)}
+.mk-flow.four .mk-ui .t>div:first-child b{color:var(--n950)}
+.mk-flow.four .mk-ui .r>i{background:var(--n50);color:var(--n700,#3b3f46)}
+.mk-flow.four .mk-ui .r:hover>i{background:var(--n950);color:#fff}
+.mk-flow.four .mk-ui .s .d>i{background:var(--n950);border-color:var(--n950)}
+.mk-flow.four .mk-ui .s .n>i{border-color:var(--n950);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 10px var(--n950)}
+.mk-flow.four .mk-ui .m:nth-child(n+3) i::after{background:var(--n300,#c9ccd3)}
+/* strategy cards, 7 Dec: no plate; each figure scaled and centred to the same visual size */
+.mk-cats .mk-ill,.mk-cats>article:hover .mk-ill{background:none!important}
+.mk-cats .mk-ill .lq{transform-origin:50% 50%}
+.mk-cats>article:nth-child(1) .mk-ill .lq{transform:translate(0px,1px) scale(0.98)}
+.mk-cats>article:nth-child(2) .mk-ill .lq{transform:translate(-9px,18px) scale(1.23)}
+.mk-cats>article:nth-child(3) .mk-ill .lq{transform:translate(0px,-2px) scale(0.82)}
+.mk-cats>article:nth-child(4) .mk-ill .lq{transform:translate(0px,-1px) scale(1.08)}
+.mk-cats>article:nth-child(5) .mk-ill .lq{transform:translate(0px,-4px) scale(1.02)}
+.mk-cats>article:nth-child(6) .mk-ill .lq{transform:translate(0px,-10px) scale(1.09)}
+.mk-cats>article{padding-top:40px!important;padding-bottom:56px!important}.mk-cats .mk-ill{height:250px!important}
+.mkh-fig .lq{transform:translateY(-28px)}
+.mkh{padding-top:clamp(40px,4.6vw,68px)!important}
